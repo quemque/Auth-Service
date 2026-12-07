@@ -1,16 +1,22 @@
 import { ValidationPipe } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
-import cookieParser, * as cookueParses from 'cookie-parser'
+import { RedisStore } from 'connect-redis'
+import cookieParser from 'cookie-parser'
+import session from 'express-session'
+import { Redis } from 'ioredis'
 
 import { AppModule } from './app.module.js'
+import { ms, StringValue } from './libs/common/utils/ms.util.js'
+import { parseBoolean } from './libs/common/utils/parse-boolean.utils.js'
 
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule)
 
 	const config = app.get(ConfigService)
+	const redis = new Redis(config.getOrThrow<string>('REDIS_URI'))
 
-	app.use(cookieParser(config.getOrThrow('COOKIES_SECRET')))
+	app.use(cookieParser(config.getOrThrow<string>('COOKIES_SECRET')))
 
 	app.useGlobalPipes(
 		new ValidationPipe({
@@ -18,12 +24,33 @@ async function bootstrap() {
 		})
 	)
 
+	app.use(
+		session({
+			secret: config.getOrThrow<string>('SESSION_SECRET'),
+			name: config.getOrThrow<string>('SESSION_NAME'),
+			resave: true,
+			saveUninitialized: false,
+			cookie: {
+				domain: config.getOrThrow<string>('SESSION_DOMAIN'),
+				maxAge: ms(config.getOrThrow<StringValue>('SESSION_MAX_AGE')),
+				httpOnly: parseBoolean(config.getOrThrow<string>('SESSION_HTTP_ONLY')),
+				secure: parseBoolean(config.getOrThrow<string>('SESSION_SECURE')),
+				sameSite: 'lax'
+			},
+			store: new RedisStore({
+				client: redis,
+				prefix: config.getOrThrow<string>('SESSION_FOLDER')
+			})
+		})
+	)
+
 	app.enableCors({
 		origin: config.getOrThrow<string>('ALLOWED_ORIGIN'),
 		credentials: true,
-		exposeHeaders: ['set-cookie']
+		exposedHeaders: ['set-cookie']
 	})
 
-	await app.listen(config.getOrThrow<number>('APPLICATION_PORT'))
+	await app.listen(Number(config.getOrThrow<string>('APPLICATION_PORT')))
 }
+
 await bootstrap()
