@@ -1,7 +1,8 @@
 import { ConfigService } from '@nestjs/config'
 import * as dotenv from 'dotenv'
+import { expand } from 'dotenv-expand'
 
-dotenv.config()
+expand(dotenv.config())
 
 export const isDev = (configService: ConfigService) =>
 	configService.getOrThrow('NODE_ENV') === 'development'
