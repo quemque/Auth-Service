@@ -374,8 +374,8 @@ export namespace Models {
     picture: FieldOutputTypes['public']['User']['picture'];
     role: FieldOutputTypes['public']['User']['role'];
     updated: FieldOutputTypes['public']['User']['updated'];
-    account: public_Account[];
-    readonly [RelationKeys]?: 'account';
+    accounts: public_Account[];
+    readonly [RelationKeys]?: 'accounts';
   };
 }
 
@@ -821,7 +821,7 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
-              readonly account: {
+              readonly accounts: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
                   readonly model: 'Account';

@@ -15,7 +15,7 @@ model User {
 
   method             AuthMethod
 
-  account            Account[]
+  accounts            Account[]
 
   createdAt          DateTime   @default(now()) @map("created_at")
   updated            DateTime   @onCreate(now()) @onUpdate(now()) @map("updated_at")

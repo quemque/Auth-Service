@@ -363,7 +363,7 @@
               }
             },
             "relations": {
-              "account": {
+              "accounts": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
