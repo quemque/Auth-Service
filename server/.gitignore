@@ -1,6 +1,6 @@
 #vscode folder
 .vscode
-
+dist
 # compiled output
 /dist
 /node_modules
