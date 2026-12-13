@@ -4,7 +4,7 @@ import { NestFactory } from '@nestjs/core'
 import { RedisStore } from 'connect-redis'
 import cookieParser from 'cookie-parser'
 import session from 'express-session'
-import { Redis } from 'ioredis'
+import { createClient } from 'redis'
 
 import { AppModule } from './app.module.js'
 import { ms, StringValue } from './libs/common/utils/ms.util.js'
@@ -15,7 +15,9 @@ async function bootstrap() {
 	app.enableShutdownHooks()
 
 	const config = app.get(ConfigService)
-	const redis = new Redis(config.getOrThrow<string>('REDIS_URI'))
+	const redis = createClient({ url: config.getOrThrow<string>('REDIS_URI') })
+	redis.on('error', err => console.error('Redis error:', err.message))
+	await redis.connect()
 
 	app.use(cookieParser(config.getOrThrow<string>('COOKIES_SECRET')))
 
