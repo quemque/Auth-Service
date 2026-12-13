@@ -24,11 +24,6 @@ export class UserService {
 		const user = await this.prisma.orm.public.User.whereUnique({ email })
 			.include('accounts')
 			.first()
-		if (!user) {
-			throw new NotFoundException(
-				'User not found; please check that the entered information is correct.'
-			)
-		}
 		return user
 	}
 
