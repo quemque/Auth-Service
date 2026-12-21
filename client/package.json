@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
     "next": "16.5.3",
+    "prettier": "^3.10.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
