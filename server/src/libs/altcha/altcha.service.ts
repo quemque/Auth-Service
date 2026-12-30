@@ -8,6 +8,8 @@ import type { AltchaModuleOptions } from './altcha.interface.js'
 
 @Injectable()
 export class AltchaService {
+	private readonly used = new Map<string, number>()
+
 	constructor(
 		@Inject(ALTCHA_OPTIONS) private readonly options: AltchaModuleOptions
 	) {}
@@ -41,7 +43,16 @@ export class AltchaService {
 				hmacKeySignatureSecret: this.options.hmacKeySignatureSecret
 			})
 
-			return result.verified === true
+			if (!result.verified) return false
+
+			const now = Date.now()
+			for (const [key, expires] of this.used) {
+				if (expires <= now) this.used.delete(key)
+			}
+
+			if (this.used.has(challenge.signature)) return false
+			this.used.set(challenge.signature, challenge.parameters.expiresAt * 1000)
+			return true
 		} catch {
 			return false
 		}

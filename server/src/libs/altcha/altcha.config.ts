@@ -12,5 +12,5 @@ export const getAltchaConfig = async (
 	cost: 5_000,
 	expiresInSeconds: 300,
 	payload: req => (req.headers['x-altcha'] as string) ?? req.body?.altcha,
-	skipIf: isDev(configService)
+	skipIf: isDev(configService) //false for production
 })

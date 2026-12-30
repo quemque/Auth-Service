@@ -37,7 +37,6 @@ export class AltchaGuard implements CanActivate {
 		if (!ok) {
 			throw new BadRequestException('Altcha verification failed')
 		}
-
 		return true
 	}
 }
