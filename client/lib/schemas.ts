@@ -19,3 +19,10 @@ export const registerSchema = z
 
 export type LoginData = z.infer<typeof loginSchema>
 export type RegisterData = z.infer<typeof registerSchema>
+
+export const loginRequestSchema = loginSchema.extend({
+	altcha: z.string().min(1)
+})
+export const registerRequestSchema = registerSchema.extend({
+	altcha: z.string().min(1)
+})
