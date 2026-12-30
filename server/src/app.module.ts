@@ -7,6 +7,7 @@ import { AltchaModule } from './libs/altcha/altcha.module.js'
 import { IS_DEV_ENV } from './libs/common/utils/is-dev.util.js'
 import { PrismaModule } from './prisma/prisma.module.js'
 import { UserModule } from './user/user.module.js'
+import { ProviderModule } from './provider/provider.module.js';
 
 @Module({
 	imports: [
@@ -22,7 +23,8 @@ import { UserModule } from './user/user.module.js'
 		}),
 		PrismaModule,
 		AuthModule,
-		UserModule
+		UserModule,
+		ProviderModule
 	]
 })
 export class AppModule {}
