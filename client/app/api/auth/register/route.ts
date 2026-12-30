@@ -1,19 +1,21 @@
 import axios from 'axios'
 import { NextResponse } from 'next/server'
 
-import { registerSchema } from '@/lib/schemas'
+import { registerRequestSchema } from '@/lib/schemas'
 
 const API_URL = process.env.API_URL ?? 'http://localhost:4000'
 
 export async function POST(req: Request) {
 	const body = await req.json().catch(() => null)
 
-	if (!registerSchema.safeParse(body).success) {
+	const parsed = registerRequestSchema.safeParse(body)
+
+	if (!parsed.success) {
 		return NextResponse.json({ message: 'Invalid data' }, { status: 400 })
 	}
 
 	try {
-		const backend = await axios.post(`${API_URL}/auth/register`, body, {
+		const backend = await axios.post(`${API_URL}/auth/register`, parsed.data, {
 			headers: {
 				cookie: req.headers.get('cookie') ?? '',
 				'user-agent': req.headers.get('user-agent') ?? ''

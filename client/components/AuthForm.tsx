@@ -29,7 +29,7 @@ export default function AuthForm<T>({
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setServerError("");
-
+    
     const result = schema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
     if (!result.success) {
       setErrors(z.flattenError(result.error).fieldErrors as Record<string, string[]>);
