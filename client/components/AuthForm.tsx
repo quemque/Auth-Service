@@ -48,6 +48,9 @@ export default function AuthForm<T>({
       );
       setLoading(false);
     }
+    finally {
+    setLoading(false); 
+  }
   }
 
   return (
