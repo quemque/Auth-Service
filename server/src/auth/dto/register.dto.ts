@@ -1,6 +1,7 @@
 import {
 	IsEmail,
 	IsNotEmpty,
+	IsOptional,
 	IsString,
 	MinLength,
 	Validate
@@ -34,4 +35,8 @@ export class RegisterDto {
 		message: 'Passwords do not match.'
 	})
 	passwordRepeat: string
+
+	@IsString()
+	@IsOptional()
+	altcha?: string
 }
